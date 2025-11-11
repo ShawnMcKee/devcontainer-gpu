@@ -1,0 +1,29 @@
+{
+  "name": "GPU Dev Container",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "runArgs": ["--gpus", "all"],
+  "workspaceFolder": "/workspace",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/home/vscode/miniforge3/envs/gpuenv/bin/python",
+        "terminal.integrated.shell.linux": "/bin/bash"
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        "ms-azuretools.vscode-docker"
+      ]
+    }
+  },
+  "postCreateCommand": "bash /tmp/devcontainer-post-create.sh",
+  "postStartCommand": "echo 'Container started'",
+  "remoteUser": "vscode"
+  ,
+  "mounts": [
+    "source=${localWorkspaceFolder}/environment.yml,target=/tmp/environment.yml,type=bind,consistency=cached"
+  ]
+}

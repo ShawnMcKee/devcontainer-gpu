@@ -1,0 +1,35 @@
+# Ignore runtime, editor, and user-specific files
+.vscode-server/
+.vscode/
+.cache/
+.local/
+.minikube/
+miniforge3/
+.nv/
+.docker/
+.ssh/
+.bash_history
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+env/
+venv/
+/.venv/
+/.mypy_cache/
+/.pytest_cache/
+coverage.xml
+pip-wheel-metadata/
+dist/
+build/
+node_modules/
+*.egg-info/
+
+# OS files
+*.swp
+*~
+.DS_Store
+
+# Ignore any generated large container storage artifacts
+.local/share/containers/

@@ -1,0 +1,19 @@
+name: gpuenv
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.9
+  - pip
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - matplotlib
+  - ipykernel
+  - pip:
+    - jupyterlab
+    # Note: PyTorch is installed via pip from the PyTorch cu129 index in the
+    # post-create script to ensure the wheel matches the host CUDA/driver.
+    # If you prefer to manage torch via pip here, add 'torch' and the
+    # appropriate index in your CI or install instructions.
